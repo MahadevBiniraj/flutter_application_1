@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_application_1/models/product_model.dart';
 
 class ProductWidget extends StatelessWidget {
-  const ProductWidget({super.key});
-
+  ProductWidget({super.key, required this.product});
+  final ProductModel product;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -21,14 +23,15 @@ class ProductWidget extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(10),
               ),
+              child: Image.network(product.image.toString()),
             ),
           ),
 
           const SizedBox(height: 8),
 
-          // 🔹 Product name
-          const Text(
-            "Nike Shoes",
+          //🔹 Product name
+          Text(
+            product.title.toString(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -40,8 +43,8 @@ class ProductWidget extends StatelessWidget {
           const SizedBox(height: 4),
 
           // 🔹 Price
-          const Text(
-            "₹2,999",
+          Text(
+            product.price.toString(),
             style: TextStyle(
               fontSize: 14,
               color: Colors.green,
